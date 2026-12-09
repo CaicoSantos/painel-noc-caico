@@ -6,7 +6,7 @@ Os dados são os 30 registros reais da base `public.incidentes`, no Supabase, im
 
 ## Demonstração
 
-Painel no ar: [https://caicosantos.github.io/painel-noc-caico]
+Painel no ar: <a href="https://caicosantos.github.io/painel-noc-caico/" target="_blank" rel="noopener noreferrer">Ver o painel no ar</a>
 
 ## KPIs do período
 
