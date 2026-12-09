@@ -131,10 +131,6 @@ Depois, acesse `http://localhost:8000` (Python) ou o endereço exibido pelo `ser
 - **HTML** — estrutura da página
 - **CSS** — visual, responsivo e temas claro/escuro
 - **JavaScript** — dados dos incidentes, montagem da tabela e filtros
-- **n8n** — automação do fluxo, a partir do webhook `aiops-alerta`
-- **Supabase** — banco de dados, tabela `public.incidentes`
-- **Google Gemini** — classificação de severidade, causa provável e próximo passo
-- **Telegram** — notificação dos novos incidentes para a equipe
 
 ## Autor
 
