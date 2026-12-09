@@ -1,12 +1,235 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Painel de Incidentes NOC</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <title>Painel de Incidentes NOC</title>
+
+    <body>
+    <div class="topbar">
+        <div class="topbar-in">
+            <span class="live-dot"><i></i> NOC · Monitoramento ativo</span>
+            <span class="spacer"></span>
+            <span class="period">16 nov — 09 dez 2026</span>
+        </div>
+    </div>
+
+    <div class="wrap">
+
+        <header class="hero">
+            <h1>Painel de Incidentes <span>NOC</span></h1>
+            <p>Visão consolidada dos incidentes tratados pelo NOC e classificados pelo <strong>Agente de NOC com IA
+                    (AIOps)</strong>. Os dados abaixo são os 30 registros reais da base <code
+                    style="font-family:'IBM Plex Mono',monospace;font-size:.92em">public.incidentes</code> no Supabase,
+                importados do controle de incidentes.</p>
+            <div class="hero-meta">
+                <span class="chip">Base: <b>Supabase · incidentes</b></span>
+                <span class="chip">Classificação: <b>Google Gemini</b></span>
+                <span class="chip">Automação: <b>n8n</b></span>
+                <span class="chip">Alerta: <b>Telegram</b></span>
+            </div>
+        </header>
+
+        <!-- KPIs -->
+        <div class="kpis" role="region" aria-label="Indicadores principais">
+            <div class="kpi"><label>Total de incidentes</label>
+                <div class="num">30</div>
+                <div class="sub">INC-001 a INC-030 · 24 dias</div>
+            </div>
+            <div class="kpi good"><label>Resolvidos</label>
+                <div class="num">26</div>
+                <div class="sub">86,7% do total registrado</div>
+            </div>
+            <div class="kpi alert"><label>Em aberto</label>
+                <div class="num">4</div>
+                <div class="sub">2 em andamento · 1 aguardando operadora · 1 aberto</div>
+            </div>
+            <div class="kpi"><label>MTTR médio</label>
+                <div class="num">2,07<span style="font-size:16px"> h</span></div>
+                <div class="sub">Tempo médio de resolução dos 26 encerrados</div>
+            </div>
+            <div class="kpi good"><label>Dentro do SLA</label>
+                <div class="num">96,2%</div>
+                <div class="sub">25 de 26 resolvidos dentro do alvo</div>
+                <div class="bar"><i style="width:96.2%"></i></div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <section aria-labelledby="h-dist">
+            <div class="sec-head">
+                <h2 id="h-dist">Distribuição dos incidentes</h2>
+                <p>Severidade define o alvo de SLA · categoria define a frente de atuação</p>
+            </div>
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Por severidade</h3>
+                    <p class="hint">P1 exige resposta imediata (alvo 2h). P4 é preventivo ou de baixo impacto (alvo
+                        24h).</p>
+                    <div class="sev-row"><span class="sev-name"><span class="sev-dot"
+                                style="background:var(--red)"></span>P1 Crítico</span><span class="track"><i
+                                style="width:88.9%;background:var(--red)"></i></span><span
+                            class="sev-count">8<small>alvo 2h</small></span></div>
+                    <div class="sev-row"><span class="sev-name"><span class="sev-dot"
+                                style="background:var(--orange)"></span>P2 Alto</span><span class="track"><i
+                                style="width:100%;background:var(--orange)"></i></span><span
+                            class="sev-count">9<small>alvo 4h</small></span></div>
+                    <div class="sev-row"><span class="sev-name"><span class="sev-dot"
+                                style="background:var(--amber)"></span>P3 Médio</span><span class="track"><i
+                                style="width:100%;background:var(--amber)"></i></span><span
+                            class="sev-count">9<small>alvo 8h</small></span></div>
+                    <div class="sev-row"><span class="sev-name"><span class="sev-dot"
+                                style="background:var(--blue)"></span>P4 Baixo</span><span class="track"><i
+                                style="width:44.4%;background:var(--blue)"></i></span><span
+                            class="sev-count">4<small>alvo 24h</small></span></div>
+                    <div class="sla-note"><b>Único estouro de SLA — INC-011:</b> Link Dedicado Internet (Data Center)
+                        resolvido em <b>3,25h</b> contra alvo de 2h, por degradação de 35% de perda de pacotes no
+                        backbone da Claro.</div>
+                </div>
+                <div class="panel">
+                    <h3>Por categoria</h3>
+                    <p class="hint">Rede concentra o maior volume. Link / Operadora reúne os casos que dependem de
+                        terceiros.</p>
+                    <div class="cat-row"><span class="cat-name">Rede</span><span class="track"><i
+                                style="width:100%;background:var(--accent)"></i></span><span class="n">7</span></div>
+                    <div class="cat-row"><span class="cat-name">Link / Operadora</span><span class="track"><i
+                                style="width:71.4%;background:var(--accent)"></i></span><span class="n">5</span></div>
+                    <div class="cat-row"><span class="cat-name">Servidor / DB</span><span class="track"><i
+                                style="width:71.4%;background:var(--accent)"></i></span><span class="n">5</span></div>
+                    <div class="cat-row"><span class="cat-name">Cloud / Aplicação</span><span class="track"><i
+                                style="width:71.4%;background:var(--accent)"></i></span><span class="n">5</span></div>
+                    <div class="cat-row"><span class="cat-name">Segurança</span><span class="track"><i
+                                style="width:57.1%;background:var(--accent)"></i></span><span class="n">4</span></div>
+                    <div class="cat-row"><span class="cat-name">Infra / Energia</span><span class="track"><i
+                                style="width:42.9%;background:var(--accent)"></i></span><span class="n">3</span></div>
+                    <div class="cat-row"><span class="cat-name">Monitoramento</span><span class="track"><i
+                                style="width:14.3%;background:var(--accent)"></i></span><span class="n">1</span></div>
+                    <p class="hint" style="margin:14px 0 0">Em aberto agora: <strong>INC-029</strong> (P1, Link Campinas
+                        em andamento), <strong>INC-028</strong> (Redis, em andamento), <strong>INC-027</strong>
+                        (aguardando operadora) e <strong>INC-030</strong> (aberto).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline -->
+        <section aria-labelledby="h-pipe">
+            <div class="sec-head">
+                <h2 id="h-pipe">Como novos alertas entram neste painel</h2>
+                <p>Fluxo do workflow “Agente NOC com IA” no n8n</p>
+            </div>
+            <div class="pipe">
+                <div class="step"><span class="n">Etapa 01</span>
+                    <h4>Webhook</h4>
+                    <p>Um alerta chega por POST no webhook <span
+                            style="font-family:'IBM Plex Mono',monospace;font-size:12.5px">aiops-alerta</span>, com
+                        ticket, ativo, categoria e mensagem do monitoramento.</p><span class="arrow">→</span>
+                </div>
+                <div class="step"><span class="n">Etapa 02</span>
+                    <h4>Gemini classifica</h4>
+                    <p>A IA define severidade, causa provável e próximo passo a partir da mensagem recebida — sem o
+                        operador precisar triar manualmente.</p><span class="arrow">→</span>
+                </div>
+                <div class="step"><span class="n">Etapa 03</span>
+                    <h4>Supabase grava</h4>
+                    <p>O incidente classificado é salvo na tabela <span
+                            style="font-family:'IBM Plex Mono',monospace;font-size:12.5px">public.incidentes</span>, a
+                        mesma base que alimenta este painel.</p><span class="arrow">→</span>
+                </div>
+                <div class="step"><span class="n">Etapa 04</span>
+                    <h4>Telegram avisa</h4>
+                    <p>A equipe recebe a notificação formatada em HTML no Telegram, com ativo, severidade, categoria,
+                        causa provável e próximo passo.</p>
+                </div>
+            </div>
+            <div class="pipe-foot">
+                <span>Testes já validados nesse fluxo, sobre o Link MPLS Principal:</span>
+                <span class="test-chip">INC-031</span><span class="test-chip">INC-032</span><span
+                    class="test-chip">INC-033</span>
+                <span>— recebidos via webhook, classificados pelo Gemini e salvos no Supabase.</span>
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section aria-labelledby="h-list">
+            <div class="sec-head">
+                <h2 id="h-list">Todos os incidentes</h2>
+                <p>Filtre por severidade, categoria ou status — ou busque por ativo, ticket ou responsável</p>
+            </div>
+
+            <div class="filters">
+                <div class="f-search"><label for="f-q">Buscar</label><input type="search" id="f-q"
+                        placeholder="Ex.: MPLS, INC-011, Ana Silva…" autocomplete="off"></div>
+                <div><label for="f-sev">Severidade</label><select id="f-sev">
+                        <option value="">Todas</option>
+                        <option value="P1">P1 — Crítico</option>
+                        <option value="P2">P2 — Alto</option>
+                        <option value="P3">P3 — Médio</option>
+                        <option value="P4">P4 — Baixo</option>
+                    </select></div>
+                <div><label for="f-cat">Categoria</label><select id="f-cat">
+                        <option value="">Todas</option>
+                        <option>Rede</option>
+                        <option>Link / Operadora</option>
+                        <option>Servidor / DB</option>
+                        <option>Cloud / Aplicação</option>
+                        <option>Segurança</option>
+                        <option>Infra / Energia</option>
+                        <option>Monitoramento</option>
+                    </select></div>
+                <div><label for="f-status">Status</label><select id="f-status">
+                        <option value="">Todos</option>
+                        <option>Resolvido</option>
+                        <option>Em andamento</option>
+                        <option>Aguardando operadora</option>
+                        <option>Aberto</option>
+                    </select></div>
+                <button class="btn-clear" id="btn-clear" type="button">Limpar filtros</button>
+            </div>
+
+            <p class="result-line" id="result-line" aria-live="polite"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Início</th>
+                            <th>Sev.</th>
+                            <th>Ativo / Serviço</th>
+                            <th>Categoria</th>
+                            <th>Status</th>
+                            <th>Responsável</th>
+                            <th>Causa raiz / Observações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+                <div class="empty" id="empty">Nenhum incidente corresponde aos filtros selecionados.<br><button
+                        class="btn-clear" type="button" onclick="clearFilters()" style="margin-top:12px">Limpar
+                        filtros</button></div>
+            </div>
+        </section>
+
+        <footer>
+            <span>Fonte: <code>controle_incidentes_noc.xlsx</code> · tabela <code>public.incidentes</code> (Supabase) ·
+                período 16/11/2026 a 09/12/2026</span>
+            <span>MTTR 2,07 h · SLA 96,2% (25/26)</span>
+        </footer>
+
+    </div>
+
+</head>
+
+<script src="./src/js/script.js"></script>
+
+</body>
+</html>
